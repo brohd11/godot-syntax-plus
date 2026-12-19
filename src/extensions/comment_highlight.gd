@@ -84,7 +84,9 @@ func set_backgrounds():
 func _highlight_comment(_script_editor:CodeEdit, current_line_text:String, line:int, comment_tag_idx:int):
 	#if group_data.is_empty(): #^r would be nice to only run once
 		#_read_group_data()
-	var sp_ins = SyntaxPlusSingleton.get_instance()
+	var sp_ins = SyntaxPlusSingleton.get_instance_no_err()
+	if not is_instance_valid(sp_ins):
+		return {}
 	 
 	if _script_editor.is_in_string(line) != -1:
 		return {}

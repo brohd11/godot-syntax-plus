@@ -65,7 +65,9 @@ static func get_tag_end_index(prefix:String, tag:String, text:String):
 	return text.find(tag) + tag.length()
 
 static func highlight_prefix(prefix:String, stripped_text:String, color=null):
-	var sp_ins = SyntaxPlusSingleton.get_instance()
+	var sp_ins = SyntaxPlusSingleton.get_instance_no_err()
+	if not is_instance_valid(sp_ins):
+		return {}
 	if color == null:
 		color = sp_ins.annotation_color
 	var idx = stripped_text.find(prefix)
@@ -86,7 +88,9 @@ static func highlight_tag(tag:String, stripped_text:String, color=null):
 	return hl_info
 
 static func check_const_path(class_chain:String, current_class_path:String, start_idx:=0):
-	var sp_ins = SyntaxPlusSingleton.get_instance()
+	var sp_ins = SyntaxPlusSingleton.get_instance_no_err()
+	if not is_instance_valid(sp_ins):
+		return {}
 	var hl_info = {}
 	
 	var current_idx = 0
@@ -167,7 +171,7 @@ static func check_const_path(class_chain:String, current_class_path:String, star
 
 
 static func get_comment_tag_info(script_editor:CodeEdit, current_line_text:String, line:int, prefix:String, comment_tag_idx:int, existing_hl_info=null):
-	var sp_instance = SyntaxPlusSingleton.get_instance()
+	var sp_instance = SyntaxPlusSingleton.get_instance_no_err()
 	if not is_instance_valid(sp_instance):
 		return {}
 	var tag = current_line_text.get_slice(prefix, 1).strip_edges().get_slice(" ", 0).strip_edges()
@@ -237,7 +241,9 @@ static func get_comment_tag_info(script_editor:CodeEdit, current_line_text:Strin
 
 
 static func _get_comment_tag_hl_info(current_line_text:String, prefix:String, prefix_color:Color):
-	var sp_ins = SyntaxPlusSingleton.get_instance()
+	var sp_ins = SyntaxPlusSingleton.get_instance_no_err()
+	if not is_instance_valid(sp_ins):
+		return {}
 	var all_comment_tags = SyntaxPlusSingleton.get_comment_tags()
 	var comment_tags = all_comment_tags.get(prefix, [])
 	var all_comment_tag_data = SyntaxPlusSingleton.get_comment_tag_data()

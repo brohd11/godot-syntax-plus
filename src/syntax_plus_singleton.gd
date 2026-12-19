@@ -47,6 +47,9 @@ static func get_singleton_name() -> String:
 static func get_instance() -> SyntaxPlusSingleton:
 	return _get_instance(SCRIPT)
 
+static func get_instance_no_err():
+	return _get_instance(SCRIPT, false)
+
 static func instance_valid() -> bool:
 	return _instance_valid(SCRIPT)
 
